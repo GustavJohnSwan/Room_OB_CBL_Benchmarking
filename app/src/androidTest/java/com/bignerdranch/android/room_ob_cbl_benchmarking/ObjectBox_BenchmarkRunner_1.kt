@@ -607,7 +607,7 @@ class ObjectBox_BenchmarkRunner_1(private val application: Application) {
     // _____________________________________________________________________________________________
     // _____________________________________________________________________________________________
 
-    // THIS FUNCTION HASNT BEEN SETUP FULLY. IT WAS SKIPPED FOR NOW UNTIL I DECIDE TO IMPLEMENT SNAPSHOTS TO BENCHMARK Q19 AND Q22
+    // THIS FUNCTION HASNT BEEN SETUP FULLY. IT WAS SKIPPED FOR NOW UNTIL I DECIDE TO IMPLEMENT ROLLBACK OR SNAPSHOTS TO BENCHMARK Q19 AND Q22
     /*
     private suspend fun prepareBenchmarkData_4() {
 

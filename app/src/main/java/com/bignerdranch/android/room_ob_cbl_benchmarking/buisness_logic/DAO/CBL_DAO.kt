@@ -350,6 +350,8 @@ class CBL_DAO (val database: Database = CouchbaseLiteProvider.getDatabase()) {
                 ).ascending()
             )
 
+        android.util.Log.d("CBL_QUERY_PLAN", queryAll.explain())
+
         return queryAll.execute().use { results ->
             results.map { result -> result.toMap()}
         }

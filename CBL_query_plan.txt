@@ -1,8 +1,9 @@
 ﻿--------- beginning of main
-11-28 20:33:05.601 D/CBL_QUERY_PLAN( 4422): SELECT entries.key AS entryId, fl_result(fl_root(entries.body)), fl_result(fl_root(extraData.body)) FROM "kv_.entries" AS entries LEFT OUTER JOIN "kv_.extra_data" AS extraData ON entries.key = fl_value(extraData.body, 'entry_id') WHERE fl_value(entries.body, 'date') BETWEEN '2026-02-15' AND '2026-10-05' ORDER BY fl_value(entries.body, 'date'), fl_value(entries.body, 'time_minutes')
-11-28 20:33:05.601 D/CBL_QUERY_PLAN( 4422): 
-11-28 20:33:05.601 D/CBL_QUERY_PLAN( 4422): 4|0|216| SCAN entries
-11-28 20:33:05.601 D/CBL_QUERY_PLAN( 4422): 10|0|216| SCAN extraData LEFT-JOIN
-11-28 20:33:05.601 D/CBL_QUERY_PLAN( 4422): 37|0|0| USE TEMP B-TREE FOR ORDER BY
-11-28 20:33:05.601 D/CBL_QUERY_PLAN( 4422): 
-11-28 20:33:05.601 D/CBL_QUERY_PLAN( 4422): {"ORDER_BY":[[".entries.date"],[".entries.time_minutes"]],"FROM":[{"COLLECTION":"_default.entries","AS":"entries"},{"COLLECTION":"_default.extra_data","AS":"extraData","JOIN":"LEFT OUTER","ON":["=",[".entries._id"],[".extraData.entry_id"]]}],"WHAT":[["AS",[".entries._id"],"entryId"],[".entries."],[".extraData."]],"WHERE":["BETWEEN",[".entries.date"],"2026-02-15","2026-10-05"]}
+11-29 11:58:18.364 D/CBL_QUERY_PLAN( 4390): extra_data indexes: [extra_data_entry_id]
+11-29 11:58:18.365 D/CBL_QUERY_PLAN( 4390): SELECT entries.key AS entryId, fl_result(fl_root(entries.body)), fl_result(fl_root(extraData.body)) FROM "kv_.entries" AS entries LEFT OUTER JOIN "kv_.extra_data" AS extraData ON N1QL_lower(entries.key) = fl_value(extraData.body, 'entry_id') WHERE fl_value(entries.body, 'date') BETWEEN '2026-02-15' AND '2026-10-05' ORDER BY fl_value(entries.body, 'date'), fl_value(entries.body, 'time_minutes')
+11-29 11:58:18.365 D/CBL_QUERY_PLAN( 4390): 
+11-29 11:58:18.365 D/CBL_QUERY_PLAN( 4390): 5|0|216| SCAN entries
+11-29 11:58:18.365 D/CBL_QUERY_PLAN( 4390): 11|0|61| SEARCH extraData USING INDEX extra_data_entry_id (<expr>=?) LEFT-JOIN
+11-29 11:58:18.365 D/CBL_QUERY_PLAN( 4390): 39|0|0| USE TEMP B-TREE FOR ORDER BY
+11-29 11:58:18.365 D/CBL_QUERY_PLAN( 4390): 
+11-29 11:58:18.365 D/CBL_QUERY_PLAN( 4390): {"ORDER_BY":[[".entries.date"],[".entries.time_minutes"]],"FROM":[{"COLLECTION":"_default.entries","AS":"entries"},{"COLLECTION":"_default.extra_data","AS":"extraData","JOIN":"LEFT OUTER","ON":["=",["LOWER()",[".entries._id"]],[".extraData.entry_id"]]}],"WHAT":[["AS",[".entries._id"],"entryId"],[".entries."],[".extraData."]],"WHERE":["BETWEEN",[".entries.date"],"2026-02-15","2026-10-05"]}

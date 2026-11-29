@@ -832,11 +832,7 @@ class ObjectBox_BenchmarkRunner_1(private val application: Application) {
 
     suspend fun runBenchmarking_ObjectBox () {
 
-        // CRUD
-        iteratorFunction(11)
-        iteratorFunction(12)
-        iteratorFunction_2(13)
-        iteratorFunction(14)
+
 
         // CRUD - WRITES
         // testing postponed - need to implement a overhead reduction solution using snapshots for Q19 and Q22
@@ -865,6 +861,12 @@ class ObjectBox_BenchmarkRunner_1(private val application: Application) {
         iteratorFunction(8)
         iteratorFunction(9)
         iteratorFunction(10)
+
+        // CRUD - READS ONLY
+        iteratorFunction(11)
+        iteratorFunction(12)
+        iteratorFunction_2(13)
+        iteratorFunction(14)
 
 
     }

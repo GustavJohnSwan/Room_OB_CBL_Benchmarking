@@ -28,15 +28,7 @@ class BenchmarkTest {
             .targetContext
             .applicationContext as Application
 
-        /*
-        ObjectBoxProvider.init(application)
 
-        // OB benchmark
-        // outdated
-        val runner = ObjectBox_BenchmarkRunner(application)
-            runner.runBenchmarking_OB()
-
-         */
 
         // Room benchmark
 
@@ -45,6 +37,8 @@ class BenchmarkTest {
         roomRunner.runBenchmarking_Room()
 
          */
+
+
 
 
 
@@ -60,6 +54,7 @@ class BenchmarkTest {
         CouchbaseLiteProvider.init(application)
         val cblRunner = CouchbaseLite_BenchmarkRunner_1(application)
         cblRunner.runBenchmarking_CBL()
+
 
 
 

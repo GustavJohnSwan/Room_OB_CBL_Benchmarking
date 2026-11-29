@@ -830,11 +830,7 @@ class Room_BenchmarkRunner(private val application: Application) {
 
     suspend fun runBenchmarking_Room () {
 
-        // CRUD
-        iteratorFunction(11)
-        iteratorFunction(12)
-        iteratorFunction_2(13)
-        iteratorFunction(14)
+
 
         // CRUD - WRITES
         // testing postponed - need to implement a overhead reduction solution using snapshots for Q19 and Q22
@@ -864,10 +860,16 @@ class Room_BenchmarkRunner(private val application: Application) {
         iteratorFunction(9)
         iteratorFunction(10)
 
+        // CRUD - READS ONLY
+        iteratorFunction(11)
+        iteratorFunction(12)
+        iteratorFunction_2(13)
+        iteratorFunction(14)
+
 
     }
 
-
+/*
     suspend fun runBenchmarking_Room_2 () {
 
         // pre-setup data set for Q19 and Q22 to reduce overhead
@@ -904,4 +906,6 @@ class Room_BenchmarkRunner(private val application: Application) {
         // DELETE MAIN ENTRIES
         iteratorFunction_4(22)
     }
+
+ */
 }

@@ -229,8 +229,8 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
             else -> error("Unknown benchmark type: $benchmarkType")
         }
 
-        // for (i in 1..5) {
-        for (i in 3..3) {
+        for (i in 1..5) {
+
 
             // var i = 3
             val l: Int? = when (i) {
@@ -255,7 +255,7 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
          */
 
 
-            var iterations = 1
+            var iterations = 10
             var repetitions = 1
 
             val pilotTimings = TimingCollector(iterations, repetitions)
@@ -831,14 +831,9 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
 
     suspend fun runBenchmarking_CBL() {
 
-        // CRUD
-        /*
-        iteratorFunction(11)
-        iteratorFunction(12)
-        iteratorFunction_2(13)
-        iteratorFunction(14)
 
-         */
+
+
 
         // CRUD - WRITES
         // testing postponed - need to implement a overhead reduction solution using snapshots for Q19 and Q22
@@ -851,13 +846,13 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
         iteratorFunction_3(20)
         iteratorFunction_3(21)
         iteratorFunction_4(22)
-
          */
 
+
+
         // MEDIUM QUERIES
-        // iteratorFunction(1)
+        iteratorFunction(1)
         iteratorFunction(2)
-        /*
         iteratorFunction(3)
         iteratorFunction(4)
         iteratorFunction(5)
@@ -869,7 +864,13 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
         iteratorFunction(9)
         iteratorFunction(10)
 
-         */
+        // CRUD - READS ONLY
+        iteratorFunction(11)
+        iteratorFunction(12)
+        iteratorFunction_2(13)
+        iteratorFunction(14)
+
+
 
 
     }

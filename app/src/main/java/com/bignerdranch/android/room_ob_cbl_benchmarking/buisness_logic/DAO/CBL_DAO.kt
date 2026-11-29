@@ -296,7 +296,7 @@ class CBL_DAO (val database: Database = CouchbaseLiteProvider.getDatabase()) {
             .join(
                 Join.leftJoin(DataSource.collection(Collection_ExtraData).`as`("extraData"))
                     .on(
-                        Meta.id.from("entries")
+                        com.couchbase.lite.Function.lower(Meta.id.from("entries"))
                             .equalTo(Expression.property("entry_id").from("extraData"))
                     )
             )
@@ -329,7 +329,7 @@ class CBL_DAO (val database: Database = CouchbaseLiteProvider.getDatabase()) {
             .join(
                 Join.leftJoin(DataSource.collection(Collection_ExtraData).`as`("extraData"))
                     .on(
-                        Meta.id.from("entries")
+                        com.couchbase.lite.Function.lower(Meta.id.from("entries"))
                             .equalTo(Expression.property("entry_id").from("extraData"))
                     )
             )
@@ -350,7 +350,6 @@ class CBL_DAO (val database: Database = CouchbaseLiteProvider.getDatabase()) {
                 ).ascending()
             )
 
-        android.util.Log.d("CBL_QUERY_PLAN", queryAll.explain())
 
         return queryAll.execute().use { results ->
             results.map { result -> result.toMap()}
@@ -722,7 +721,7 @@ class CBL_DAO (val database: Database = CouchbaseLiteProvider.getDatabase()) {
             .join(
                 Join.leftJoin(DataSource.collection(Collection_ExtraData).`as`("extraData"))
                     .on(
-                        Meta.id.from("entries")
+                        com.couchbase.lite.Function.lower(Meta.id.from("entries"))
                             .equalTo(Expression.property("entry_id").from("extraData"))
                     )
             )

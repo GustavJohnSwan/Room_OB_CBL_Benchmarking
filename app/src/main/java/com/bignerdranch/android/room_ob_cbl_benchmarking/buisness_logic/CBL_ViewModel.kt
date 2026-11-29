@@ -552,7 +552,7 @@ class CBL_ViewModel (application: Application) : AndroidViewModel(application) {
         var endDate = "2026-10-05"
         var limit: Int = 15
 
-        var specificReminder = "10 mins before"
+        var specificReminder = "1 hour before"
 
         var specificRepeat1 = "Weekly"
         var specificRepeat2 = "Monthly"
@@ -629,7 +629,7 @@ class CBL_ViewModel (application: Application) : AndroidViewModel(application) {
     // and whose event time is later than a specified time.
     fun findEntriesContainsSpecificTextTimeIsLaterThanSpecifiedTimeBenchmarking_CouchbaseLite (): List<Any> {
 
-        var textFragment = "abc"
+        var textFragment = "ab"
         var timeFloor = 500
 
         var arguments = listOf(textFragment, timeFloor)

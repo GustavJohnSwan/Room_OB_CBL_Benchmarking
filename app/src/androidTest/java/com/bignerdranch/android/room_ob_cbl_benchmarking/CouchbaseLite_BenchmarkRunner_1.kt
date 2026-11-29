@@ -255,8 +255,8 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
          */
 
 
-            var iterations = 10
-            var repetitions = 1
+            var iterations = 500
+            var repetitions = 10
 
             val pilotTimings = TimingCollector(iterations, repetitions)
             timingCollector = pilotTimings
@@ -360,8 +360,8 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
                         else -> error("Unknown dataset variant: $i")
                     }
 
-                    var iterations = 10
-                    var repetitions = 1
+                    var iterations = 500
+                    var repetitions = 10
 
                     val pilotTimings = TimingCollector(iterations, repetitions)
                     timingCollector = pilotTimings
@@ -527,8 +527,8 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
          */
 
 
-            var iterations = 10
-            var repetitions = 1
+            var iterations = 500
+            var repetitions = 10
 
             val pilotTimings = TimingCollector(iterations, repetitions)
             timingCollector = pilotTimings
@@ -725,8 +725,8 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
                         else -> error("Unknown dataset variant: $i")
                     }
 
-                    var iterations = 10
-                    var repetitions = 1
+                    var iterations = 500
+                    var repetitions = 10
 
                     val pilotTimings = TimingCollector(iterations, repetitions)
                     timingCollector = pilotTimings
@@ -827,6 +827,9 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
     // _____________________________________________________________________________________________
     // _____________________________________________________________________________________________
     // _____________________________________________________________________________________________
+    // _____________________________________________________________________________________________
+    // _____________________________________________________________________________________________
+    // _____________________________________________________________________________________________
 
 
     suspend fun runBenchmarking_CBL() {
@@ -851,8 +854,9 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
 
 
         // MEDIUM QUERIES
-        iteratorFunction(1)
+        // iteratorFunction(1)
         iteratorFunction(2)
+        /*
         iteratorFunction(3)
         iteratorFunction(4)
         iteratorFunction(5)
@@ -864,11 +868,16 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
         iteratorFunction(9)
         iteratorFunction(10)
 
+         */
+
         // CRUD - READS ONLY
+        /*
         iteratorFunction(11)
         iteratorFunction(12)
-        iteratorFunction_2(13)
+        iteratorFunction_2(13) // this has issues - takes a long time to execute, need to find a solution
         iteratorFunction(14)
+
+         */
 
 
 

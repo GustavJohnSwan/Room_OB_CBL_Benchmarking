@@ -1,0 +1,11 @@
+﻿--------- beginning of main
+11-29 13:39:13.902 D/CBL_Q13_DIAG( 4462): trial=1 | buildMs=2.4924
+11-29 13:39:16.230 D/CBL_Q13_DIAG( 4462): trial=1 | execution=1 | executeMs=2083.6818 | readMs=216.203 | rows=32766
+11-29 13:39:16.522 D/CBL_Q13_DIAG( 4462): trial=1 | execution=2 | executeMs=107.4129 | readMs=162.1399 | rows=32766
+11-29 13:39:16.565 D/CBL_Q13_DIAG( 4462): 3|0|195| SEARCH entries USING INDEX sqlite_autoindex_kv_.entries_1 (key=?)
+11-29 13:39:16.568 D/CBL_Q13_DIAG( 4462): trial=2 | buildMs=0.8518
+11-29 13:39:18.711 D/CBL_Q13_DIAG( 4462): trial=2 | execution=1 | executeMs=2033.6094 | readMs=89.6472 | rows=32766
+11-29 13:39:18.897 D/CBL_Q13_DIAG( 4462): trial=2 | execution=2 | executeMs=77.2645 | readMs=85.3232 | rows=32766
+11-29 13:39:18.899 D/CBL_Q13_DIAG( 4462): trial=3 | buildMs=1.6684
+11-29 13:39:21.054 D/CBL_Q13_DIAG( 4462): trial=3 | execution=1 | executeMs=2002.9917 | readMs=120.5843 | rows=32766
+11-29 13:39:21.236 D/CBL_Q13_DIAG( 4462): trial=3 | execution=2 | executeMs=77.9903 | readMs=83.5279 | rows=32766

@@ -31,41 +31,20 @@ class BenchmarkTest {
 
 
         // Room benchmark
-
-        /*
         val roomRunner = Room_BenchmarkRunner(application)
         roomRunner.runBenchmarking_Room()
 
-         */
-
-
-
-
-
         // OB benchmark
-/*
         ObjectBoxProvider.init(application)
         val obRunner = ObjectBox_BenchmarkRunner_1(application)
         obRunner.runBenchmarking_ObjectBox()
-*/
 
         // CouchbaseLite
-
         CouchbaseLiteProvider.init(application)
         val cblRunner = CouchbaseLite_BenchmarkRunner_1(application)
         cblRunner.runBenchmarking_CBL()
 
 
-
-
-
-/*
-CouchbaseLiteProvider.init(application)
-
-// CBL benchmark
-val cblRunner = CouchbaseLite_BenchmarkRunner(application)
-cblRunner.runBenchmarking_CBL()
-*/
 
 
 

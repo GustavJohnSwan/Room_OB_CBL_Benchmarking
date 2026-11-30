@@ -849,9 +849,8 @@ class ObjectBox_BenchmarkRunner_1(private val application: Application) {
          */
 
         // MEDIUM QUERIES
-        // iteratorFunction(1)
+        iteratorFunction(1)
         iteratorFunction(2)
-        /*
         iteratorFunction(3)
         iteratorFunction(4)
         iteratorFunction(5)
@@ -863,7 +862,7 @@ class ObjectBox_BenchmarkRunner_1(private val application: Application) {
         iteratorFunction(9)
         iteratorFunction(10)
 
-         */
+
 
         // CRUD - READS ONLY
         /*

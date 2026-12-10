@@ -65,7 +65,23 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
 
 
 
-
+    // for testing Q1 10k - DELETE LATER
+//    private fun logMemoryAndGc(repetition: Int, iteration: Int) {
+//        val runtime = Runtime.getRuntime()
+//        val stats = android.os.Debug.getRuntimeStats()
+//
+//        android.util.Log.i(
+//            "CBL_MEMORY",
+//            "rep=$repetition iter=$iteration " +
+//                    "managedUsedBytes=${runtime.totalMemory() - runtime.freeMemory()} " +
+//                    "managedCapacityBytes=${runtime.totalMemory()} " +
+//                    "nativeAllocatedBytes=${android.os.Debug.getNativeHeapAllocatedSize()} " +
+//                    "gcCount=${stats["art.gc.gc-count"]} " +
+//                    "gcTimeMs=${stats["art.gc.gc-time"]} " +
+//                    "blockingGcCount=${stats["art.gc.blocking-gc-count"]} " +
+//                    "blockingGcTimeMs=${stats["art.gc.blocking-gc-time"]}"
+//        )
+//    }
 
     // _____________________________________________________________________________________________
     // _____________________________________________________________________________________________
@@ -229,33 +245,22 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
             else -> error("Unknown benchmark type: $benchmarkType")
         }
 
+        val isProduction = true // false for pilots
+
         for (i in 1..5) {
+        // for (i in 3..3) {
 
 
-            // var i = 3
-            val l: Int? = when (i) {
-                1 -> null // 100 entries
-                2 -> null // 1,000 entries
-                3 -> null // 10,000 entries
-                4 -> null // 50,000 entries
-                5 -> null // 100,000 entries
-                else -> error("Unknown dataset variant: $i")
+
+
+            val l: Int? = if (isProduction) {
+                BenchmarkWarmups.getWarmup(3, benchmarkType, i)
+            } else {
+                null
             }
 
-
-            /*
-        val l: Int? = when (i) {
-            1 -> 10
-            2 -> 10
-            3 -> 30
-            4 -> 10
-            5 -> 20
-            else -> error("Unknown dataset variant: $i")
-        }
-         */
-
-
             var iterations = 500
+            // var iterations = 900
             var repetitions = 10
 
             val pilotTimings = TimingCollector(iterations, repetitions)
@@ -278,6 +283,8 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
                 iterPos = 0
 
 
+                // TESTING Q1 10K - DELETE LATER
+                // logMemoryAndGc(x, 0)
 
 
                 for (y in 1..(iterations + (l ?: 0))) {
@@ -297,6 +304,13 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
                                 query()
                             }
                     }
+
+                    // TESTING Q1 10K - DELETE LATER
+//                    if (y % 10 == 0) {
+//                        logMemoryAndGc(x, y)
+//                    }
+
+
                 }
 
                 repPos++
@@ -883,43 +897,11 @@ class CouchbaseLite_BenchmarkRunner_1(private val application: Application) {
 
     }
 
-/*
-    suspend fun runBenchmarking_Room_2 () {
-
-        // pre-setup data set for Q19 and Q22 to reduce overhead
-        prepareBenchmarkData_4()
-
-
-        // CRUD
-        iteratorFunction(11)
-        iteratorFunction(12)
-        iteratorFunction_2(13)
-        iteratorFunction(14)
-
-        // CRUD - WRITES
-        iteratorFunction_3(15)
-        iteratorFunction_3(16)
-        iteratorFunction_3(17)
-        iteratorFunction_3(18)
-        iteratorFunction_4(19)
-        iteratorFunction_3(20)
-        iteratorFunction_3(21)
-        iteratorFunction_4(22)
+    // TESTING - DELETE LATER
+//    suspend fun runBenchmarking_CBL_1() {
+//        iteratorFunction(1)
+//    }
 
 
-
-    }
-
-    suspend fun runBenchmarking_Room_3() {
-
-        prepareBenchmarkData_4()
-
-        // UPDATE MAIN ENTRIES
-        iteratorFunction_4(19)
-
-        // DELETE MAIN ENTRIES
-        iteratorFunction_4(22)
-    }
- */
 
 }

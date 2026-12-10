@@ -236,29 +236,17 @@ class Room_BenchmarkRunner(private val application: Application) {
             else -> error("Unknown benchmark type: $benchmarkType")
         }
 
+        val isProduction = true // false for pilots
+
         for (i in 1..5) {
 
-            // var i = 3
-            val l: Int? = when (i) {
-                1 -> null // 100 entries
-                2 -> null // 1,000 entries
-                3 -> null // 10,000 entries
-                4 -> null // 50,000 entries
-                5 -> null // 100,000 entries
-                else -> error("Unknown dataset variant: $i")
+
+
+            val l: Int? = if (isProduction) {
+                BenchmarkWarmups.getWarmup(1, benchmarkType, i)
+            } else {
+                null
             }
-
-
-            /*
-        val l: Int? = when (i) {
-            1 -> 10
-            2 -> 10
-            3 -> 30
-            4 -> 10
-            5 -> 20
-            else -> error("Unknown dataset variant: $i")
-        }
-         */
 
 
             var iterations = 500

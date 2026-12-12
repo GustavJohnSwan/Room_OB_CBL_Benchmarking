@@ -2,45 +2,45 @@ package com.bignerdranch.android.room_ob_cbl_benchmarking
 
 object BenchmarkWarmups {
 
-    // map key represents query number - Q1, Q2, Q3 ect.
-    // the map second element is a list of warmup periods for each corresponding data set size in sequence
+    // Map key represents query number: Q1, Q2, Q3, etc.
+    // Dataset order: 100, 1,000, 10,000, 50,000, 100,000 entries.
     private val room = mapOf(
         1 to listOf(3, 3, 3, 3, 3),
-        2 to listOf(3, 3, 3, 3, 21),
-        3 to listOf(5, 5, 5, 5, 5),
-        4 to listOf(5, 5, 5, 180, 70),
-        5 to listOf(3, 4, 5, 6, 6),
-        6 to listOf(5, 5, 5, 5, 5),
-        7 to listOf(4, 3, 3, 3, 3),
+        2 to listOf(3, 3, 11, 6, 36),
+        3 to listOf(3, 3, 3, 3, 3),
+        4 to listOf(3, 3, 5, 150, 70),
+        5 to listOf(3, 6, 5, 6, 6),
+        6 to listOf(5, 3, 6, 3, 4),
+        7 to listOf(60, 6, 3, 3, 3),
         8 to listOf(3, 3, 3, 3, 3),
-        9 to listOf(4, 3, 3, 3, 3),
-        10 to listOf(4, 3, 3, 3, 3)
+        9 to listOf(6, 6, 4, 4, 4),
+        10 to listOf(3, 6, 4, 6, 5)
     )
 
     private val ob = mapOf(
-        1 to listOf(3, 3, 3, 3, 6),
-        2 to listOf(6, 6, 11, 8, 11),
-        3 to listOf(3, 3, 6, 3, 6),
-        4 to listOf(11, 3, 3, 12, 26),
-        5 to listOf(4, 4, 8, 8, 11),
-        6 to listOf(3, 6, 3, 3, 6),
-        7 to listOf(5, 6, 3, 5, 6),
-        8 to listOf(4, 7, 4, 4, 4),
-        9 to listOf(4, 11, 9, 4, 4),
-        10 to listOf(4, 6, 11, 6, 6)
+        1 to listOf(3, 6, 6, 6, 11),
+        2 to listOf(11, 6, 35, 15, 25),
+        3 to listOf(3, 6, 8, 8, 11),
+        4 to listOf(3, 4, 7, 11, 30),
+        5 to listOf(6, 4, 30, 8, 5),
+        6 to listOf(5, 20, 11, 7, 8),
+        7 to listOf(6, 200, 6, 7, 7),
+        8 to listOf(4, 6, 6, 4, 4),
+        9 to listOf(4, 5, 5, 5, 6),
+        10 to listOf(5, 5, 5, 6, 8)
     )
 
     private val cbl = mapOf(
-        1 to listOf(4, 4, 4, 4, 3),
-        2 to listOf(51, 21, 11, 9, 7),
-        3 to listOf(6, 6, 11, 5, 6),
-        4 to listOf(6, 71, 62, 29, 26),
-        5 to listOf(15, 30, 21, 12, 10),
-        6 to listOf(6, 15, 11, 8, 6),
-        7 to listOf(6, 6, 6, 5, 5),
-        8 to listOf(5, 5, 6, 5, 6),
-        9 to listOf(4, 51, 5, 5, 4),
-        10 to listOf(5, 4, 6, 4, 5)
+        1 to listOf(5, 6, 150, 15, 70),
+        2 to listOf(5, 20, 12, 9, 8),
+        3 to listOf(3, 100, 100, 6, 4),
+        4 to listOf(4, 90, 55, 28, 26),
+        5 to listOf(5, 50, 16, 12, 12),
+        6 to listOf(6, 230, 6, 4, 6),
+        7 to listOf(6, 10, 180, 11, 4),
+        8 to listOf(11, 4, 6, 5, 5),
+        9 to listOf(4, 4, 9, 5, 6),
+        10 to listOf(4, 6, 6, 125, 50)
     )
 
 

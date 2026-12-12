@@ -27,43 +27,31 @@ class BenchmarkTest {
             .getInstrumentation()
             .targetContext
             .applicationContext as Application
+        
 
-/*
-// Room: flagged pilot configurations
-        val roomRunner = Room_FlaggedPilot_BenchmarkRunner(application)
-        roomRunner.runBenchmarking_Room()
-
-// ObjectBox: flagged pilot configurations
-        ObjectBoxProvider.init(application)
-        val obRunner = ObjectBox_FlaggedPilot_BenchmarkRunner(application)
-        obRunner.runBenchmarking_ObjectBox()
-
-
-// Couchbase Lite: flagged pilot configurations
-        CouchbaseLiteProvider.init(application)
-        val cblRunner = CouchbaseLite_FlaggedPilot_BenchmarkRunner(application)
-        cblRunner.runBenchmarking_CBL()
- */
-
-//        CouchbaseLiteProvider.init(application)
-//        val cblRunner = CouchbaseLite_BenchmarkRunner_1(application)
-//        cblRunner.runBenchmarking_CBL_1()
-
-
+        // RERUN PILOTS - EACH DATABASE SEPERATE ON A COLD BOOT
+        // REDETERMINE WARMUP PERIODS
+        // RERUN PRODUCTIONS - EACH DATABASE SEPERATE ON A COLD BOOT
 /*
         // Room benchmark
         val roomRunner = Room_BenchmarkRunner(application)
         roomRunner.runBenchmarking_Room()
 
+
+
         // OB benchmark
         ObjectBoxProvider.init(application)
         val obRunner = ObjectBox_BenchmarkRunner_1(application)
         obRunner.runBenchmarking_ObjectBox()
-*/
-        // CouchbaseLite
-        CouchbaseLiteProvider.init(application)
-        val cblRunner = CouchbaseLite_BenchmarkRunner_1(application)
-        cblRunner.runBenchmarking_CBL()
+
+ */
+
+                // CouchbaseLite benchmark
+                CouchbaseLiteProvider.init(application)
+                val cblRunner = CouchbaseLite_BenchmarkRunner_1(application)
+                cblRunner.runBenchmarking_CBL()
+
+
 
 
 

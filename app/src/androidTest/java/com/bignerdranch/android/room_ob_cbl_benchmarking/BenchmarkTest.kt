@@ -29,9 +29,7 @@ class BenchmarkTest {
             .applicationContext as Application
         
 
-        // RERUN PILOTS - EACH DATABASE SEPERATE ON A COLD BOOT
-        // REDETERMINE WARMUP PERIODS
-        // RERUN PRODUCTIONS - EACH DATABASE SEPERATE ON A COLD BOOT
+
 /*
         // Room benchmark
         val roomRunner = Room_BenchmarkRunner(application)
@@ -44,22 +42,27 @@ class BenchmarkTest {
         val obRunner = ObjectBox_BenchmarkRunner_1(application)
         obRunner.runBenchmarking_ObjectBox()
 
- */
-
-                // CouchbaseLite benchmark
-                CouchbaseLiteProvider.init(application)
-                val cblRunner = CouchbaseLite_BenchmarkRunner_1(application)
-                cblRunner.runBenchmarking_CBL()
 
 
+        // CouchbaseLite benchmark
+        CouchbaseLiteProvider.init(application)
+        val cblRunner = CouchbaseLite_BenchmarkRunner_1(application)
+        cblRunner.runBenchmarking_CBL()
+*/
 
-
-
-
-
+        // Room benchmark
+        val roomRunner = Room_BenchmarkRunner(application)
+        roomRunner.runBenchmarking_Room_2()
 
 
 
 
-}
+
+
+
+
+
+
+
+    }
 }

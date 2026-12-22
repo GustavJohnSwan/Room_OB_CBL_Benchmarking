@@ -229,7 +229,7 @@ class ObjectBox_BenchmarkRunner_1(private val application: Application) {
             else -> error("Unknown benchmark type: $benchmarkType")
         }
 
-        val isProduction = true // false for pilots
+        val isProduction = false // false for pilots
 
         for (i in 1..5) {
 

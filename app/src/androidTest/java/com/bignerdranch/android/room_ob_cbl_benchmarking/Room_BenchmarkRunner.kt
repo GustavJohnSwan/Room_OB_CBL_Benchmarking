@@ -236,7 +236,7 @@ class Room_BenchmarkRunner(private val application: Application) {
             else -> error("Unknown benchmark type: $benchmarkType")
         }
 
-        val isProduction = true // false for pilots
+        val isProduction = false // false for pilots
 
         for (i in 1..5) {
 
@@ -249,8 +249,12 @@ class Room_BenchmarkRunner(private val application: Application) {
             }
 
 
-            var iterations = 500
-            var repetitions = 10
+            // var iterations = 500
+            // var repetitions = 10
+
+            // basic CRUD TEST
+            var iterations = 10
+            var repetitions = 1
 
             val pilotTimings = TimingCollector(iterations, repetitions)
             timingCollector = pilotTimings
@@ -354,8 +358,12 @@ class Room_BenchmarkRunner(private val application: Application) {
                         else -> error("Unknown dataset variant: $i")
                     }
 
-                    var iterations = 500
-                    var repetitions = 10
+                    // var iterations = 500
+                    // var repetitions = 10
+
+                    // basic CRUD TEST
+                    var iterations = 10
+                    var repetitions = 1
 
                     val pilotTimings = TimingCollector(iterations, repetitions)
                     timingCollector = pilotTimings
@@ -457,7 +465,7 @@ class Room_BenchmarkRunner(private val application: Application) {
                     }
                 }
 
-                // INSERT ENTRY
+                // INSERT MAIN ENTRY
                 17 -> {
                     prepare = {
                         var entry = roomViewModel.insertEntryBenchmark_Room()
@@ -521,8 +529,12 @@ class Room_BenchmarkRunner(private val application: Application) {
          */
 
 
-            var iterations = 500
-            var repetitions = 10
+            // var iterations = 500
+            // var repetitions = 10
+
+            // basic CRUD TEST
+            var iterations = 10
+            var repetitions = 1
 
             val pilotTimings = TimingCollector(iterations, repetitions)
             timingCollector = pilotTimings
@@ -654,8 +666,8 @@ class Room_BenchmarkRunner(private val application: Application) {
 
         // var i = 3
 
-        //for (i in 1.. 5) {
-        for (i in 5..5) {
+        for (i in 1.. 5) {
+
 
             var databaseSize = 100
 
@@ -713,8 +725,12 @@ class Room_BenchmarkRunner(private val application: Application) {
                         else -> error("Unknown dataset variant: $i")
                     }
 
-                    var iterations = 500
-                    var repetitions = 10
+                    // var iterations = 500
+                    // var repetitions = 10
+
+                    // basic CRUD TEST
+                    var iterations = 10
+                    var repetitions = 1
 
                     val pilotTimings = TimingCollector(iterations, repetitions)
                     timingCollector = pilotTimings
@@ -861,7 +877,7 @@ class Room_BenchmarkRunner(private val application: Application) {
 
     }
 
-/*
+
     suspend fun runBenchmarking_Room_2 () {
 
         // pre-setup data set for Q19 and Q22 to reduce overhead
@@ -887,17 +903,17 @@ class Room_BenchmarkRunner(private val application: Application) {
 
 
     }
+    /*
+        suspend fun runBenchmarking_Room_3() {
 
-    suspend fun runBenchmarking_Room_3() {
+            prepareBenchmarkData_4()
 
-        prepareBenchmarkData_4()
+            // UPDATE MAIN ENTRIES
+            iteratorFunction_4(19)
 
-        // UPDATE MAIN ENTRIES
-        iteratorFunction_4(19)
+            // DELETE MAIN ENTRIES
+            iteratorFunction_4(22)
+        }
 
-        // DELETE MAIN ENTRIES
-        iteratorFunction_4(22)
-    }
-
- */
+     */
 }
